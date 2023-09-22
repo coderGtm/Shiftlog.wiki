@@ -131,3 +131,25 @@ NONE
 - Unauthorized (401) _Invalid login credentials!_
 
 - OK (200): _`{authToken: <authToken>}`_
+
+### 4. `/api/logout`
+
+Used to logout an account.
+
+**TYPE:** GET
+
+**Headers:**
+
+"Authorization Bearer" : `authToken`
+
+**Parameters:**
+
+NONE
+
+**Response:**
+
+- Unauthorized (401): _Auth token missing!_
+
+- Unauthorized (401): _Invalid Auth Token_
+
+- OK (200): _Logged out!_
