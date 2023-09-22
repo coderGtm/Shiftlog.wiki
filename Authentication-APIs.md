@@ -6,6 +6,10 @@ Used to create a new account.
 
 **TYPE:** GET
 
+**Headers:**
+
+NONE
+
 **Parameters:**
 
 `username: string`
@@ -21,3 +25,27 @@ Used to create a new account.
 - Conflict (409): _Username Already Exists_
 
 - OK (200): _`{username: "<username>", authToken: "<authToken>"}`_
+
+### 2. `/api/deleteAccount`
+
+Used to delete an existing account.
+
+**TYPE:** DELETE
+
+**Headers:**
+
+"Authorization Bearer" : `authToken`
+
+**Parameters:**
+
+`username: string`
+
+`password: string`
+
+**Response:**
+
+- Unauthorized (401): _Auth token missing!_
+
+- Unauthorized (401): _Invalid Auth Token_
+
+- OK (200): _User Account Deleted Successfully!_
