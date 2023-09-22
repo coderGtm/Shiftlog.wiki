@@ -49,3 +49,33 @@ Used to delete an existing account.
 - Unauthorized (401): _Invalid Auth Token_
 
 - OK (200): _User Account Deleted Successfully!_
+
+### 2. `/api/updateUsername`
+
+Used to update the username of an account.
+
+**TYPE:** PUT
+
+**Headers:**
+
+"Authorization Bearer" : `authToken`
+
+**Parameters:**
+
+`username: string`
+
+`password: string`
+
+**Response:**
+
+- Unauthorized (401): _Auth token missing!_
+
+- Unauthorized (401): _Invalid Auth Token_
+
+- BadRequest (400): _Empty parameters in Request Body_
+
+- BadRequest (400): _Illegal username provided!_
+
+- Conflict (409): _This username is already taken!_
+
+- OK (200): _Username updated successfully!_
