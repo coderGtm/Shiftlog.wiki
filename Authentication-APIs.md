@@ -50,7 +50,7 @@ Used to delete an existing account.
 
 - OK (200): _User Account Deleted Successfully!_
 
-### 2. `/api/updateUsername`
+### 3. `/api/updateUsername`
 
 Used to update the username of an account.
 
@@ -79,3 +79,33 @@ Used to update the username of an account.
 - Conflict (409): _This username is already taken!_
 
 - OK (200): _Username updated successfully!_
+
+### 4. `/api/updatePassword`
+
+Used to update the password of an account.
+
+**TYPE:** PUT
+
+**Headers:**
+
+"Authorization Bearer" : `authToken`
+
+**Parameters:**
+
+`username: string`
+
+`password: string`
+
+**Response:**
+
+- Unauthorized (401): _Auth token missing!_
+
+- Unauthorized (401): _Invalid Auth Token_
+
+- BadRequest (400): _Empty parameters in Request Body_
+
+- BadRequest (400): _Password contain illegal charachters!_
+
+- Conflict (409): _New Password cannot be same as old Password!_
+
+- OK (200): _`{authToken: <authToken>}`_
