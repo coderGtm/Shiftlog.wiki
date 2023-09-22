@@ -38,9 +38,7 @@ Used to delete an existing account.
 
 **Parameters:**
 
-`username: string`
-
-`password: string`
+NONE
 
 **Response:**
 
@@ -62,9 +60,7 @@ Used to update the username of an account.
 
 **Parameters:**
 
-`username: string`
-
-`password: string`
+`newUsername: string`
 
 **Response:**
 
@@ -92,9 +88,7 @@ Used to update the password of an account.
 
 **Parameters:**
 
-`username: string`
-
-`password: string`
+`newPassword: string`
 
 **Response:**
 
@@ -107,5 +101,33 @@ Used to update the password of an account.
 - BadRequest (400): _Password contain illegal charachters!_
 
 - Conflict (409): _New Password cannot be same as old Password!_
+
+- OK (200): _`{authToken: <authToken>}`_
+
+### 5. `/api/login`
+
+Used to login to an existing account.
+
+**TYPE:** POST
+
+**Headers:**
+
+NONE
+
+**Parameters:**
+
+`username: string`
+
+`password: string`
+
+**Response:**
+
+- BadRequest (400): _Empty parameters in Request Body_
+
+- BadRequest (400): _Illegal username or password!_
+
+- Conflict (409): _Username does not exist!_
+
+- Unauthorized (401) _Invalid login credentials!_
 
 - OK (200): _`{authToken: <authToken>}`_
